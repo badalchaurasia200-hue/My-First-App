@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First App</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1d2433;
+      --muted: #5d667a;
+      --accent: #2f5bea;
+      --border: #dfe3ec;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141823;
+        --surface: #1c2230;
+        --text: #eef1f8;
+        --muted: #a1a9bd;
+        --accent: #7b9bff;
+        --border: #2d3446;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 28rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+    p { margin: 0 0 1.5rem; color: var(--muted); }
+    label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+    .row { display: flex; gap: 0.5rem; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.8rem;
+      font: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    button {
+      padding: 0.65rem 1.1rem;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #greeting {
+      margin: 1.5rem 0 0;
+      min-height: 1.5em;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My First App</h1>
+    <p>Enter your name to get a greeting.</p>
+
+    <label for="name">Your name</label>
+    <div class="row">
+      <input id="name" type="text" placeholder="Badal" autocomplete="given-name">
+      <button id="greet" type="button">Say hello</button>
+    </div>
+
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const nameInput = document.getElementById("name");
+    const greeting = document.getElementById("greeting");
+
+    function greet() {
+      const name = nameInput.value.trim();
+      greeting.textContent = name
+        ? "Hello, " + name + "! Welcome to your first app."
+        : "Please enter your name first.";
+    }
+
+    document.getElementById("greet").addEventListener("click", greet);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") greet();
+    });
+  </script>
+</body>
+</html>
